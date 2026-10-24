@@ -17,6 +17,8 @@ import { buttonVariants } from "~/components/ui/button";
 import { Markdown } from "./Markdown";
 import { VideoPlayer } from "./VideoPlayer";
 import { AudioPlayer } from "./AudioPlayer";
+import { cn } from "~/lib/cn";
+import { parseVideoUrl } from "~/lib/video-links";
 
 interface BlocksProps {
   blocks: ResolvedBlock[];
@@ -165,7 +167,11 @@ export function Blocks({
             <iframe
               src={b.url}
               title={b.title ?? b.url}
-              className="aspect-[4/3] w-full rounded-lg bg-card"
+              className={cn(
+                "w-full rounded-lg bg-card",
+                // A YouTube or Vimeo page embedded as a plain embed still plays as a video.
+                parseVideoUrl(b.url) ? "aspect-video" : "aspect-[4/3]",
+              )}
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
               loading="lazy"
             />
