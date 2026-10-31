@@ -265,6 +265,7 @@ Contributors may add `YouTubeProvider`, `MuxProvider`, `SelfHostedProvider` behi
 /admin                              → people, enrollments, webhook log, audit log
 
 /api/webhooks/entitlements          → POST (HMAC)
+/api/oidc/backchannel-logout        → POST (IdP's signed logout token; oidc mode only, ADR-024)
 /api/v1/*                           → service API (bearer, optional HMAC), /api/v1/openapi.json
 /api/files/$fileId                  → GET signed redirect (access-checked); `?w=` on an image: its WebP copy, ETag + no-cache
 /api/health                         → GET: database round trip and version, 503 when the database is down (docs/observability.md)

@@ -10,8 +10,8 @@ export function createFakeIdp(client = { id: "sota", secret: "sota-test-secret" 
   const jwk = { ...keys.publicKey.export({ format: "jwk" }), kid: "k1", alg: "RS256", use: "sig" };
   const b64 = (v: unknown) =>
     Buffer.from(typeof v === "string" ? v : JSON.stringify(v)).toString("base64url");
-  function signJwt(payload: Record<string, unknown>) {
-    const head = b64({ alg: "RS256", typ: "JWT", kid: "k1" });
+  function signJwt(payload: Record<string, unknown>, header: Record<string, unknown> = {}) {
+    const head = b64({ alg: "RS256", typ: "JWT", kid: "k1", ...header });
     const body = b64(payload);
     const sig = createSign("RSA-SHA256")
       .update(`${head}.${body}`)
@@ -97,6 +97,8 @@ export function createFakeIdp(client = { id: "sota", secret: "sota-test-secret" 
 
   return {
     client,
+    /** Signs any payload with the IdP's key (header fields overridable, e.g. `typ`). */
+    signJwt,
     get issuer() {
       return issuer;
     },

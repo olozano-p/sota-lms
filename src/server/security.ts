@@ -111,6 +111,8 @@ const LIMITS: { prefix: string; perMinute: number; group?: string }[] = [
   { prefix: "/api/v1/", perMinute: 300 },
   // The signed push channel of the complete-set contract: a handful of calls a minute is normal.
   { prefix: "/api/webhooks/", perMinute: 60 },
+  // The IdP's back-channel logout posts: one per sign-out, from the IdP's address.
+  { prefix: "/api/oidc/", perMinute: 60 },
   // Server functions (every admin and teacher mutation, among them invitation and bulk enrollment).
   { prefix: "/_serverFn/", perMinute: 600 },
   { prefix: "/api/", perMinute: 240 },

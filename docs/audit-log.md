@@ -16,6 +16,7 @@ for the sync paths, a label in `diff.actor`.
 | Cohort placement / removal                         | `cohort.member.add`, `cohort.member.remove`           | the teacher or admin | cohort     | the enrollment's change (`add`), the revoked rows (`remove`) |
 | Cohort deletion (cascades to its enrollments)      | `cohort.delete`                                       | the teacher or admin | cohort     | the deleted rows                                             |
 | A sub-keyed placeholder merged at sign-in          | `person.adopt_placeholder`                            | `oidc-login`         | person     | moved and dropped rows, `progressMoved`, `progressDropped`   |
+| IdP back-channel logout ends a person's sessions   | `auth.backchannel_logout`                             | `oidc:backchannel`   | person     | `sessionsEnded`; no row when nothing was ended               |
 | Demo seed                                          | `enrollment.seed`                                     | `seed`               | person     | replaced and created rows                                    |
 
 A **change** is `{ enrollmentId, op, before, after, note? }`: `op` is `created`, `updated`, `revoked`,

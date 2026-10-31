@@ -70,6 +70,54 @@ local-login, signup, magic-link, recovery and invitation endpoint is refused or 
    `OIDC_END_SESSION_URL` is set), sends them there with `id_token_hint` so they are signed out
    of both. The ID token is the only token SOTA keeps (for that hint).
 
+### Back-channel logout
+
+Signing out of SOTA signs the person out of the IdP; the reverse needs the IdP to tell SOTA
+([OpenID Connect Back-Channel Logout 1.0](https://openid.net/specs/openid-connect-backchannel-1_0.html),
+ADR-024). `AUTH_MODE=oidc` only; in `local` mode the endpoint answers `404`.
+
+Register at the IdP, for the SOTA client:
+
+| Setting                               | Value                                   |
+| ------------------------------------- | --------------------------------------- |
+| `backchannel_logout_uri`              | `<APP_URL>/api/oidc/backchannel-logout` |
+| `backchannel_logout_session_required` | `false`                                 |
+
+`session_required` must be `false`: SOTA keeps no IdP session ids, so it ends **all** the sessions of
+the person named by `sub`, and a token that carries only `sid` is refused with `400`.
+
+The IdP sends `POST` with `Content-Type: application/x-www-form-urlencoded` and the body
+`logout_token=<JWT>`. SOTA answers `200` with an empty body, or `400 {"error":"invalid_request"}`
+(always `Cache-Control: no-store`); the reason is logged, never the token. The body is capped at 16 KiB
+and the path is rate limited (`docs/configuration.md`) per client IP: behind a reverse proxy set
+`TRUST_PROXY=true`, otherwise every caller shares the proxy's address.
+
+What SOTA verifies:
+
+- the signature, against the keys of the discovery document's `jwks_uri` (cached 10 minutes, refetched
+  once when a `kid` is unknown; discovery and JWKS requests, failed ones included, happen at most once a
+  minute, and in between SOTA answers from its cache or refuses) with an algorithm listed in
+  `id_token_signing_alg_values_supported` (default `RS256`; never `none`);
+- the JWT header `typ`: absent, or `logout+jwt` (any case, with or without `application/`); anything
+  else (`JWT`) is refused;
+- `iss` equals `OIDC_ISSUER` and `aud` contains `OIDC_CLIENT_ID`;
+- `iat` present and not in the future (60 s skew); `exp` required, not passed (60 s skew) and at most
+  10 minutes after `iat`;
+- `events` has the `http://schemas.openid.net/event/backchannel-logout` member, an object;
+- no `nonce`; `sub` and `jti` present;
+- the `jti` was not seen before. The store is in memory, **per process**, kept until the token's expiry:
+  with several instances a replay can hit another one, and a restart forgets it. Replaying a token only
+  signs the person out again.
+
+Then every `auth_session` of the person with that `iss` and `sub` is deleted and one `audit_log` row is
+written (`auth.backchannel_logout`, actor `oidc:backchannel`, the number of sessions ended). An unknown
+`sub` (someone who never opened SOTA) is a normal `200` and writes nothing. `session.cookieCache` is off,
+so every request reads the session row and the next one is refused at once.
+
+The IdP calls SOTA from its server, with no cookies, once and with a short timeout: the path must be
+reachable from the IdP's server (not only from browsers) through your reverse proxy and any
+allowlist or WAF in front of SOTA.
+
 Sharing the locale: set `COOKIE_DOMAIN=.example.org` and have the parent site write the same
 cookie (`lms.config.ts → locales.cookieName`, default `sota_locale`), or link with `?lang=xx`.
 

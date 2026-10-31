@@ -145,6 +145,7 @@ request gets `429` with `Retry-After: 60`. The counters live in memory and start
 | `/api/health`, `/api/v1/health` (probes)                                                                                                         | 600        | per client                      |
 | `/api/v1/` (service API)                                                                                                                         | 300        | per client, apart from the rest |
 | `/api/webhooks/` (complete-set push channel)                                                                                                     | 60         | per client                      |
+| `/api/oidc/` (the IdP's back-channel logout)                                                                                                     | 60         | per client                      |
 | `/_serverFn/` (every admin and teacher action)                                                                                                   | 600        | per client                      |
 | other `/api/`                                                                                                                                    | 240        | per client                      |
 

@@ -64,6 +64,10 @@ describe("endpoint coverage", () => {
       bucket: "/api/webhooks/",
       perMinute: 60,
     });
+    expect(limitFor("/api/oidc/backchannel-logout")).toEqual({
+      bucket: "/api/oidc/",
+      perMinute: 60,
+    });
     expect(limitFor("/_serverFn/abc")?.perMinute).toBe(600);
     expect(limitFor("/api/health")).toEqual({ bucket: "/api/health", perMinute: 600 });
     expect(limitFor("/api/v1/health")?.bucket).toBe("/api/v1/health");

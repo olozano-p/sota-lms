@@ -1,5 +1,15 @@
 # Status
 
+## 2026-10-31 · OIDC back-channel logout (ADR-024)
+
+- **`POST /api/oidc/backchannel-logout`** (`oidc` mode; `404` otherwise): verifies the IdP's logout token
+  (`server/auth/backchannel-logout.ts`: JWKS from discovery with rotation, `iss`, `aud`, `iat`/`exp`, event,
+  no `nonce`, `sub`, `jti` replay store per process; `node:crypto`, no new dependency) and ends every session
+  of the person by `external_iss` + `external_sub` (`mutations/backchannel-logout-core.ts`, audit
+  `auth.backchannel_logout`, actor `oidc:backchannel`). `sid`-only tokens are refused. Rate limit
+  `/api/oidc/` 60/min; body capped at 16 KiB. Wiring: `docs/idp-integration.md` «Back-channel logout».
+- `tests/backchannel-logout.test.ts`.
+
 ## 2026-10-31 · «My courses» link target (`myCoursesUrl`)
 
 - **`theme.json` `myCoursesUrl`** (`src/theme/schema.ts`, default `null`): a string or a per-language object, validated as

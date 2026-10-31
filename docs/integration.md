@@ -14,13 +14,14 @@ The machine-readable contract of the service API is `GET {APP_URL}/api/v1/openap
 
 ## 1. Register SOTA as an OIDC client
 
-| Setting              | Value                                                                           |
-| -------------------- | ------------------------------------------------------------------------------- |
-| Flow                 | Authorization code with PKCE (S256), confidential client, secret by HTTP Basic. |
-| Redirect URI         | `{APP_URL}/api/auth/callback/oidc`                                              |
-| Post-logout redirect | `{APP_URL}/`                                                                    |
-| Scopes               | `openid profile email` (plus whatever releases your roles claim)                |
-| Signing              | Asymmetric (RS256, ES256…), JWKS and `issuer` in the discovery document         |
+| Setting              | Value                                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| Flow                 | Authorization code with PKCE (S256), confidential client, secret by HTTP Basic.           |
+| Redirect URI         | `{APP_URL}/api/auth/callback/oidc`                                                        |
+| Post-logout redirect | `{APP_URL}/`                                                                              |
+| Back-channel logout  | `{APP_URL}/api/oidc/backchannel-logout`, session not required (`docs/idp-integration.md`) |
+| Scopes               | `openid profile email` (plus whatever releases your roles claim)                          |
+| Signing              | Asymmetric (RS256, ES256…), JWKS and `issuer` in the discovery document                   |
 
 In `.env` of SOTA: `AUTH_MODE=oidc`, `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`. Claims in
 the ID token (or userinfo): `sub`, `email`, `name`, optionally `locale` and a roles array
