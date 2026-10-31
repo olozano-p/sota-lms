@@ -1,4 +1,5 @@
 import { useI18n } from "~/i18n";
+import { useMyCoursesCrumb } from "~/components/shell/MyCoursesLink";
 import { Alert } from "~/components/ui/alert";
 import { PageHeader } from "~/components/ui/page-header";
 import type { LessonLayoutProps } from "~/theme/slots";
@@ -18,11 +19,12 @@ export default function LessonLayout({
   footer,
 }: LessonLayoutProps) {
   const { t } = useI18n();
+  const myCourses = useMyCoursesCrumb();
   return (
     <article className="flex flex-col gap-10">
       <PageHeader
         crumbs={[
-          { label: t("nav.courses"), link: { to: "/courses" } },
+          myCourses,
           {
             label: course.title,
             link: { to: "/courses/$courseSlug", params: { courseSlug: course.slug } },

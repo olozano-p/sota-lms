@@ -1,5 +1,13 @@
 # Status
 
+## 2026-10-31 · «My courses» link target (`myCoursesUrl`)
+
+- **`theme.json` `myCoursesUrl`** (`src/theme/schema.ts`, default `null`): a string or a per-language object, validated as
+  `href`, resolved by `publicTheme()` with `localize()` (reader's language, `defaultLocale`, any entry) and exposed as
+  `ThemeBrand.myCoursesUrl`. When set, every «My courses» link goes there instead of `/courses`: the header tag, the
+  «← My courses» tag and the breadcrumbs (`components/shell/MyCoursesLink.tsx`, `Crumb.href`). Redirects to `/courses`
+  and the not-found link are unchanged.
+
 ## 2026-10-17 · Progress import from another LMS (ADR-023)
 
 - **`pnpm sota import-progress <file.jsonl> [--dry-run]`** (`scripts/progress.ts`, `docs/progress-import.md`):

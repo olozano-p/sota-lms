@@ -2,6 +2,7 @@ import { createFileRoute, getRouteApi, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { listThreads } from "~/server/queries/forum";
 import { useI18n } from "~/i18n";
+import { useMyCoursesCrumb } from "~/components/shell/MyCoursesLink";
 import { ForumIndex } from "~/components/forum/ForumIndex";
 import { PageHeader } from "~/components/ui/page-header";
 
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/_authed/courses/$courseSlug/forum/")({
 
 function CourseForumPage() {
   const { t } = useI18n();
+  const myCourses = useMyCoursesCrumb();
   const data = Route.useLoaderData();
   const { course } = frame.useLoaderData();
   const { q } = Route.useSearch();
@@ -34,7 +36,7 @@ function CourseForumPage() {
     <div className="flex flex-col gap-10">
       <PageHeader
         crumbs={[
-          { label: t("nav.courses"), link: { to: "/courses" } },
+          myCourses,
           {
             label: course.title,
             link: { to: "/courses/$courseSlug", params: { courseSlug: course.slug } },

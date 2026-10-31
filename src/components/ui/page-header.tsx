@@ -6,6 +6,8 @@ import { cn } from "~/lib/cn";
 export interface Crumb {
   label: string;
   link?: LinkProps;
+  /** A plain anchor, for a destination outside the router. */
+  href?: string;
 }
 
 /**
@@ -40,6 +42,13 @@ export function PageHeader({
                     >
                       {c.label}
                     </Link>
+                  ) : c.href ? (
+                    <a
+                      href={c.href}
+                      className="text-muted-foreground no-underline hover:text-foreground hover:no-underline"
+                    >
+                      {c.label}
+                    </a>
                   ) : (
                     <span aria-current="page">{c.label}</span>
                   )}

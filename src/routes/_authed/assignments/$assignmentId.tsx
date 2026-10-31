@@ -3,6 +3,7 @@ import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Download } from "lucide-react";
 import { useI18n } from "~/i18n";
+import { useMyCoursesCrumb } from "~/components/shell/MyCoursesLink";
 import { lmsConfig } from "~/config";
 import { getAssignment } from "~/server/queries/assignments";
 import {
@@ -53,6 +54,7 @@ function AssignmentView({
   onDone: () => void;
 }) {
   const { t, fmtDateTime } = useI18n();
+  const myCourses = useMyCoursesCrumb();
   const { assignment, course, lesson, privileged, canSubmit, submissions } = data;
   const router = useRouter();
   const request = useServerFn(requestSubmissionUpload);
@@ -95,7 +97,7 @@ function AssignmentView({
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
       <PageHeader
         crumbs={[
-          { label: t("nav.courses"), link: { to: "/courses" } },
+          myCourses,
           {
             label: course.title,
             link: { to: "/courses/$courseSlug", params: { courseSlug: course.slug } },

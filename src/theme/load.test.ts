@@ -267,6 +267,50 @@ describe("publicTheme", () => {
   });
 });
 
+describe("myCoursesUrl", () => {
+  const withUrl = (v: unknown, defaultLocale = "es") =>
+    theme({ "theme.json": JSON.stringify({ defaultLocale, myCoursesUrl: v }) });
+
+  it("defaults to null", () => {
+    const t = loadTheme("/nonexistent/theme-dir");
+    expect(t.config.myCoursesUrl).toBeNull();
+    expect(publicTheme(t, "en").myCoursesUrl).toBeNull();
+  });
+
+  it("applies a single string to every language", () => {
+    const t = loadTheme(withUrl("https://example.org/account"));
+    expect(publicTheme(t, "ca").myCoursesUrl).toBe("https://example.org/account");
+    expect(publicTheme(t, "en").myCoursesUrl).toBe("https://example.org/account");
+  });
+
+  it("accepts a path and null", () => {
+    expect(publicTheme(loadTheme(withUrl("/account")), "en").myCoursesUrl).toBe("/account");
+    expect(publicTheme(loadTheme(withUrl(null)), "en").myCoursesUrl).toBeNull();
+  });
+
+  it("resolves per language, then the default language, then any entry", () => {
+    const t = loadTheme(
+      withUrl({ es: "https://example.org/es", en: "https://example.org/en" }, "es"),
+    );
+    expect(publicTheme(t, "en").myCoursesUrl).toBe("https://example.org/en");
+    expect(publicTheme(t, "ca").myCoursesUrl).toBe("https://example.org/es");
+    const u = loadTheme(withUrl({ en: "https://example.org/en" }, "es"));
+    expect(publicTheme(u, "ca").myCoursesUrl).toBe("https://example.org/en");
+  });
+
+  it.each(["javascript:alert(1)", "//evil.example", "data:text/html,x", "relative/path", ""])(
+    "rejects %j",
+    (bad) => {
+      expect(problemsOf(withUrl(bad)).join("\n")).toMatch(/myCoursesUrl/);
+      expect(problemsOf(withUrl({ en: bad })).join("\n")).toMatch(/myCoursesUrl/);
+    },
+  );
+
+  it("rejects an unknown language key", () => {
+    expect(problemsOf(withUrl({ fr: "https://example.org" })).join("\n")).toMatch(/myCoursesUrl/);
+  });
+});
+
 describe("deepMerge", () => {
   it("merges objects and replaces arrays", () => {
     expect(deepMerge({ a: { b: 1, c: 2 }, l: [1, 2] }, { a: { b: 9 }, l: [3] })).toEqual({

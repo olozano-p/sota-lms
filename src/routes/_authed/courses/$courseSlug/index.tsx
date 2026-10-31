@@ -1,6 +1,7 @@
 import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { Play } from "lucide-react";
 import { useI18n } from "~/i18n";
+import { useMyCoursesCrumb } from "~/components/shell/MyCoursesLink";
 import { Markdown } from "~/components/player/Markdown";
 import { LockNotice } from "~/components/LockNotice";
 import { Badge } from "~/components/ui/badge";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/_authed/courses/$courseSlug/")({
 /** The course's welcome: its description (a video line is a player), who teaches, and where to go next. */
 function CoursePage() {
   const { t, fmtDuration } = useI18n();
+  const myCourses = useMyCoursesCrumb();
   const {
     course,
     privileged,
@@ -34,7 +36,7 @@ function CoursePage() {
   return (
     <div className="flex flex-col gap-10">
       <PageHeader
-        crumbs={[{ label: t("nav.courses"), link: { to: "/courses" } }, { label: course.title }]}
+        crumbs={[myCourses, { label: course.title }]}
         title={course.title}
         meta={
           <>

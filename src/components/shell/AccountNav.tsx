@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { LogOut } from "lucide-react";
 import { useI18n } from "~/i18n";
+import { MyCoursesLink } from "./MyCoursesLink";
 import { lmsConfig } from "~/config";
 import type { SessionUser } from "~/server/auth/session";
 import { cn } from "~/lib/cn";
@@ -25,9 +26,7 @@ export function AccountNav({ user }: { user: SessionUser | null }) {
   const admin = user.roles.includes("admin");
   return (
     <nav aria-label={t("nav.account")} className="flex flex-wrap items-center gap-1">
-      <Link to="/courses" className={linkClass}>
-        {t("nav.courses")}
-      </Link>
+      <MyCoursesLink className={linkClass}>{t("nav.courses")}</MyCoursesLink>
       {lmsConfig.forum.general ? (
         <Link to="/forum" className={linkClass}>
           {t("nav.forum")}

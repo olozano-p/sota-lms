@@ -104,7 +104,7 @@ slide on press or open; dialogs fade. `prefers-reduced-motion` keeps opacity and
 - **Course frame** (`courses/$courseSlug` layout): the syllabus panel on the left (20 rem, sticky,
   starting 7.25 rem below the top of the frame (which keeps 2 rem under the top bar), its panel level
   with the first line of the lesson content, and sticking 1.5 rem from the top once scrolled; a
-  «← My courses» tag above it; on phones a «Syllabus» disclosure above the content), 1.5 rem
+  «← My courses» tag (it, like every «My courses» link, follows `myCoursesUrl`) above it; on phones a «Syllabus» disclosure above the content), 1.5 rem
   from the content, 4.5 rem from `xl` up, and the
   course page, a lesson or the course forum on the right. The panel: the course page («Overview»; «Presentació», «Presentación»),
   chapters as collapsible serif rows with a caret and, when closed to the reader, faded with the

@@ -382,6 +382,7 @@ export interface PublicTheme {
   supportEmail: string | null;
   projectUrl: string | null;
   legalLinks: { label: string; href: string }[];
+  myCoursesUrl: string | null;
   /** `/theme/theme.css?v=<hash>`: variables, font faces and custom.css, in that order. */
   cssUrl: string;
   /** Message overrides for this locale; merged over the shipped catalogue by the i18n provider. */
@@ -405,6 +406,7 @@ export function publicTheme(theme: LoadedTheme, locale: LocaleCode): PublicTheme
       label: localize(l.label, locale, fb) ?? l.href,
       href: l.href,
     })),
+    myCoursesUrl: localize(c.myCoursesUrl, locale, fb),
     cssUrl: `/theme/theme.css?v=${theme.cssHash}`,
     messages: theme.messages[locale],
   };

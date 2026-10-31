@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useI18n } from "~/i18n";
+import { useMyCoursesCrumb } from "~/components/shell/MyCoursesLink";
 import { getCohort } from "~/server/queries/cohorts";
 import { Badge } from "~/components/ui/badge";
 import { PageHeader } from "~/components/ui/page-header";
@@ -18,13 +19,14 @@ export const Route = createFileRoute("/_authed/cohorts/$cohortSlug")({
 
 function CohortPage() {
   const { t, fmtDate, fmtDateTime } = useI18n();
+  const myCourses = useMyCoursesCrumb();
   const { cohort, course, memberCount, teachers, releases } = Route.useLoaderData();
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
       <header className="flex flex-col gap-6">
         <PageHeader
           crumbs={[
-            { label: t("nav.courses"), link: { to: "/courses" } },
+            myCourses,
             {
               label: course.title,
               link: { to: "/courses/$courseSlug", params: { courseSlug: course.slug } },

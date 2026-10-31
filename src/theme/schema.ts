@@ -154,6 +154,15 @@ function themeShape(req: boolean) {
     /** Where "Made with SOTA" in the footer links; null: plain text. */
     projectUrl: o(z.url({ protocol: /^https?$/ }).nullable()),
     legalLinks: o(z.array(z.strictObject({ label: localized, href })).max(8)),
+    /** Where every «My courses» link points instead of `/courses`; null keeps SOTA's own page. */
+    myCoursesUrl: o(
+      z
+        .union([
+          href,
+          z.strictObject({ ca: href.optional(), es: href.optional(), en: href.optional() }),
+        ])
+        .nullable(),
+    ),
     colors: o(z.strictObject({ light: o(palette()), dark: o(palette()) })),
     fonts: o(
       z.strictObject({
@@ -214,6 +223,7 @@ export interface ThemeConfig {
   supportEmail: string | null;
   projectUrl: string | null;
   legalLinks: { label: LocalizedText; href: string }[];
+  myCoursesUrl: LocalizedText | null;
   colors: {
     light: Record<(typeof BASE_COLOR_KEYS)[number], string> & Partial<Record<ColorKey, string>>;
     dark: Record<(typeof BASE_COLOR_KEYS)[number], string> & Partial<Record<ColorKey, string>>;

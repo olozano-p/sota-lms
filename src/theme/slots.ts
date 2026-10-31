@@ -11,7 +11,7 @@ import type { SLOT_NAMES } from "./schema.ts";
 /** The identity of the deployment, as `theme.json` resolved it for the current language. */
 export type ThemeBrand = Pick<
   PublicTheme,
-  "name" | "tagline" | "logoUrl" | "supportEmail" | "projectUrl" | "legalLinks"
+  "name" | "tagline" | "logoUrl" | "supportEmail" | "projectUrl" | "legalLinks" | "myCoursesUrl"
 >;
 
 export interface HeaderProps {

@@ -3,6 +3,7 @@ import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Check, X } from "lucide-react";
 import { useI18n } from "~/i18n";
+import { useMyCoursesCrumb } from "~/components/shell/MyCoursesLink";
 import { getQuiz } from "~/server/queries/quizzes";
 import { submitQuizAttempt } from "~/server/mutations/quizzes";
 import { Markdown } from "~/components/player/Markdown";
@@ -32,6 +33,7 @@ function QuizPage() {
 
 function QuizView({ data }: { data: NonNullable<Awaited<ReturnType<typeof getQuiz>>> }) {
   const { t, fmtDateTime } = useI18n();
+  const myCourses = useMyCoursesCrumb();
   const { quiz, course, lesson, questions, latestAttempt, attemptCount, privileged } = data;
   const router = useRouter();
   const submit = useServerFn(submitQuizAttempt);
@@ -81,7 +83,7 @@ function QuizView({ data }: { data: NonNullable<Awaited<ReturnType<typeof getQui
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
       <PageHeader
         crumbs={[
-          { label: t("nav.courses"), link: { to: "/courses" } },
+          myCourses,
           {
             label: course.title,
             link: { to: "/courses/$courseSlug", params: { courseSlug: course.slug } },

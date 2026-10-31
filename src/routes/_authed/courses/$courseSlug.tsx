@@ -1,14 +1,8 @@
 import { useState } from "react";
-import {
-  Outlet,
-  createFileRoute,
-  Link,
-  notFound,
-  useLocation,
-  useParams,
-} from "@tanstack/react-router";
+import { Outlet, createFileRoute, notFound, useLocation, useParams } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
 import { useI18n } from "~/i18n";
+import { MyCoursesLink } from "~/components/shell/MyCoursesLink";
 import { getCourseSyllabus } from "~/server/queries/courses";
 import { Syllabus } from "~/components/syllabus/Syllabus";
 import { cn } from "~/lib/cn";
@@ -38,12 +32,9 @@ function CourseFrame() {
       {/* Starts so the panel sits level with the first line of the lesson content; the margin
           (not padding) leaves it when the panel sticks. */}
       <aside className="flex flex-col gap-4 lg:sticky lg:top-6 lg:mt-29 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto">
-        <Link
-          to="/courses"
-          className="label inline-flex h-8 items-center self-start rounded-sm bg-tint px-2 text-muted-foreground no-underline hover:text-foreground hover:no-underline"
-        >
+        <MyCoursesLink className="label inline-flex h-8 items-center self-start rounded-sm bg-tint px-2 text-muted-foreground no-underline hover:text-foreground hover:no-underline">
           ← {t("nav.courses")}
-        </Link>
+        </MyCoursesLink>
         <button
           type="button"
           aria-expanded={shown}

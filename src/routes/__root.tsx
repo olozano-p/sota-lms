@@ -90,6 +90,7 @@ function RootComponent() {
       supportEmail: theme.supportEmail,
       projectUrl: theme.projectUrl,
       legalLinks: theme.legalLinks,
+      myCoursesUrl: theme.myCoursesUrl,
     }),
     [theme],
   );
