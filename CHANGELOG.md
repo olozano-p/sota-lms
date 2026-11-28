@@ -8,6 +8,10 @@ All notable changes to SOTA are documented here. The format follows
 
 ### Added
 
+- **Fixed forum threads**: moderators can open a thread pinned and locked at once, a notice members
+  cannot answer; members' attempts are refused on the server.
+- **Support button**: with `supportEmail` set in the theme, a small «Technical support» button in the
+  bottom-right corner of every signed-in page opens the address and a `mailto:` that carries the page.
 - **`examples/themes/twilight`**: a third example theme with tokens only (indigo and apricot palette,
   self-hosted Fraunces and Figtree, a wordmark logo, a few lines of CSS) and no slot.
 

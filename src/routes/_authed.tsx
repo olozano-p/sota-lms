@@ -1,4 +1,5 @@
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
+import { SupportBubble } from "~/components/shell/SupportBubble";
 
 /** Pathless layout: everything below needs a session; visitors go to the IdP and come back here. */
 export const Route = createFileRoute("/_authed")({
@@ -8,5 +9,14 @@ export const Route = createFileRoute("/_authed")({
     }
     return { user: context.session.user };
   },
-  component: Outlet,
+  component: AuthedLayout,
 });
+
+function AuthedLayout() {
+  return (
+    <>
+      <Outlet />
+      <SupportBubble />
+    </>
+  );
+}

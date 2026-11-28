@@ -3,6 +3,7 @@ import {
   compareThreads,
   forumFileKey,
   forumScopeFromFileKey,
+  mayReply,
   nextReaction,
   participants,
 } from "./forum";
@@ -19,6 +20,15 @@ describe("nextReaction", () => {
 describe("participants", () => {
   it("dedupes, drops nulls and the actor, keeps first-seen order", () => {
     expect(participants(["a", null, "b", "a", "me", "c", "b"], "me")).toEqual(["a", "b", "c"]);
+  });
+});
+
+describe("mayReply", () => {
+  it("closes a locked (or fixed) thread to members, never to moderators", () => {
+    const at = new Date("2026-01-01");
+    expect(mayReply({ lockedAt: null }, false)).toBe(true);
+    expect(mayReply({ lockedAt: at }, false)).toBe(false);
+    expect(mayReply({ lockedAt: at }, true)).toBe(true);
   });
 });
 

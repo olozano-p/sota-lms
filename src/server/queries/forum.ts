@@ -1,9 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
-import { and, asc, desc, eq, ilike, inArray, isNull, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "~/db";
-import { courseTeacher, forumPost, forumReaction, forumThread, person } from "~/db/schema";
+import { courseTeacher, forumPost, forumReaction, person } from "~/db/schema";
 import { lmsConfig } from "~/config";
+import { mayReply } from "~/lib/forum";
 import { markdownExcerpt, renderMarkdown } from "~/lib/markdown";
 import { AuthorizationError, requireUser, type SessionUser } from "~/server/auth/authz";
 import {
@@ -13,6 +14,7 @@ import {
   type ForumAccess,
   type ForumCourse,
 } from "~/server/access/forum";
+import { threadPage } from "./forum-core";
 
 export type AuthorRole = "admin" | "teacher" | null;
 
@@ -87,52 +89,11 @@ export const listThreads = createServerFn({ method: "GET" })
     if (!access) return null;
 
     const pageSize = lmsConfig.forum.pageSize;
-    const where = and(
-      c ? eq(forumThread.courseId, c.id) : isNull(forumThread.courseId),
-      data.q ? ilike(forumThread.title, `%${data.q.replace(/[%_\\]/g, "\\$&")}%`) : undefined,
-    );
-    const stats = db
-      .select({
-        threadId: forumPost.threadId,
-        replies: sql<number>`count(*) filter (where ${forumPost.deletedAt} is null) - 1`
-          .mapWith(Number)
-          .as("replies"),
-        lastPostAt: sql<Date>`max(${forumPost.createdAt})`.as("last_post_at"),
-      })
-      .from(forumPost)
-      .innerJoin(forumThread, eq(forumThread.id, forumPost.threadId))
-      .where(where)
-      .groupBy(forumPost.threadId)
-      .as("stats");
-    const lastActivity = sql`coalesce(${stats.lastPostAt}, ${forumThread.createdAt})`;
-
-    const [[counted], rows] = await Promise.all([
-      db
-        .select({ n: sql<number>`count(*)`.mapWith(Number) })
-        .from(forumThread)
-        .where(where),
-      db
-        .select({
-          id: forumThread.id,
-          title: forumThread.title,
-          authorPersonId: forumThread.authorPersonId,
-          pinnedAt: forumThread.pinnedAt,
-          lockedAt: forumThread.lockedAt,
-          createdAt: forumThread.createdAt,
-          replies: stats.replies,
-          lastActivityAt: lastActivity.mapWith((v) => new Date(v as string)),
-        })
-        .from(forumThread)
-        .leftJoin(stats, eq(stats.threadId, forumThread.id))
-        .where(where)
-        .orderBy(
-          sql`${forumThread.pinnedAt} is null`,
-          desc(forumThread.pinnedAt),
-          desc(lastActivity),
-        )
-        .limit(pageSize)
-        .offset((data.page - 1) * pageSize),
-    ]);
+    const { total, rows } = await threadPage(db, c?.id ?? null, {
+      q: data.q,
+      page: data.page,
+      pageSize,
+    });
 
     const ids = rows.map((r) => r.id);
     // One row per thread each way: the opening post (for the excerpt) and the latest (its author).
@@ -183,8 +144,8 @@ export const listThreads = createServerFn({ method: "GET" })
         })(),
       })),
       page: data.page,
-      pageCount: Math.max(1, Math.ceil((counted?.n ?? 0) / pageSize)),
-      total: counted?.n ?? 0,
+      pageCount: Math.max(1, Math.ceil(total / pageSize)),
+      total,
     };
   });
 
@@ -253,7 +214,7 @@ export const getThread = createServerFn({ method: "GET" })
         locked: thread.lockedAt !== null,
         canRename: access.moderator || thread.authorPersonId === user.id,
       },
-      canReply: thread.lockedAt === null || access.moderator,
+      canReply: mayReply(thread, access.moderator),
       me: user.id,
       posts: posts.map((p) => {
         const own = p.authorPersonId === user.id;

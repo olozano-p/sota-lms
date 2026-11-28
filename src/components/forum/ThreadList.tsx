@@ -52,9 +52,12 @@ function Rows({ threads, courseSlug }: { threads: Thread[]; courseSlug: string |
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               {th.pinned ? (
-                <Pin className="size-3.5 text-muted-foreground" aria-label={t("forum.pinned")} />
+                <Pin
+                  className="size-3.5 text-muted-foreground"
+                  aria-label={t(th.locked ? "forum.fixed" : "forum.pinned")}
+                />
               ) : null}
-              {th.locked ? (
+              {th.locked && !th.pinned ? (
                 <Lock className="size-3.5 text-muted-foreground" aria-label={t("forum.locked")} />
               ) : null}
               <ForumLink

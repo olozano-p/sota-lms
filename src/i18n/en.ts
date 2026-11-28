@@ -4,6 +4,11 @@ export const en: Record<MessageKey, string> = {
   "app.skipToContent": "Skip to content",
   "app.poweredBy": "Made with SOTA",
   "app.signedInAs": "Signed in as {name}",
+  "support.label": "Technical support",
+  "support.lead":
+    "A question or a technical problem with the platform? Write to us and we will get back to you.",
+  "support.write": "Write an email",
+  "support.body": "Page: {url}",
 
   "nav.courses": "My courses",
   "nav.teach": "Teach",
@@ -497,6 +502,7 @@ export const en: Record<MessageKey, string> = {
   "forum.empty.search": "No thread matches “{q}”.",
   "forum.pinned": "Pinned",
   "forum.locked": "Locked",
+  "forum.fixed": "Pinned notice",
   "forum.replies": "{n} replies",
   "forum.replies.one": "1 reply",
   "forum.started": "Started by {name}",
@@ -523,6 +529,10 @@ export const en: Record<MessageKey, string> = {
   "forum.thread.delete.confirm":
     "The thread and every reply will be deleted. This cannot be undone.",
   "forum.thread.lockedNotice": "This thread is locked: no more replies can be added.",
+  "forum.thread.fixed": "Pinned notice",
+  "forum.thread.fixed.hint":
+    "Stays at the top of the forum and takes no replies. You can unpin or reopen it later.",
+  "forum.thread.fixedNotice": "This is a pinned notice: it takes no replies.",
   "forum.post.edited": "edited",
   "forum.post.deleted": "Message deleted.",
   "forum.post.inReplyTo": "In reply to {name}",

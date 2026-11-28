@@ -4,6 +4,11 @@ export const es: Record<MessageKey, string> = {
   "app.skipToContent": "Saltar al contenido",
   "app.poweredBy": "Hecho con SOTA",
   "app.signedInAs": "Has entrado como {name}",
+  "support.label": "Soporte técnico",
+  "support.lead":
+    "¿Tienes alguna duda o algún problema técnico con la plataforma? Escríbenos y te responderemos.",
+  "support.write": "Escribir un correo",
+  "support.body": "Página: {url}",
 
   "nav.courses": "Mis cursos",
   "nav.teach": "Enseñar",
@@ -500,6 +505,7 @@ export const es: Record<MessageKey, string> = {
   "forum.empty.search": "Ningún hilo coincide con «{q}».",
   "forum.pinned": "Fijado",
   "forum.locked": "Cerrado",
+  "forum.fixed": "Hilo fijo",
   "forum.replies": "{n} respuestas",
   "forum.replies.one": "1 respuesta",
   "forum.started": "Abierto por {name}",
@@ -526,6 +532,10 @@ export const es: Record<MessageKey, string> = {
   "forum.thread.delete.confirm":
     "Se eliminarán el hilo y todas las respuestas. No se puede deshacer.",
   "forum.thread.lockedNotice": "Este hilo está cerrado: no se pueden añadir respuestas.",
+  "forum.thread.fixed": "Hilo fijo",
+  "forum.thread.fixed.hint":
+    "Queda arriba del todo en el foro y no admite respuestas. Podrás desfijarlo o reabrirlo más adelante.",
+  "forum.thread.fixedNotice": "Este es un hilo fijo: no admite respuestas.",
   "forum.post.edited": "editado",
   "forum.post.deleted": "Mensaje eliminado.",
   "forum.post.inReplyTo": "En respuesta a {name}",

@@ -117,16 +117,24 @@ export function ThreadView({ data, courseSlug }: { data: ThreadData; courseSlug:
           ← {t("forum.title")}
         </ForumLink>
         <div className="flex flex-wrap items-center gap-2">
-          {thread.pinned ? (
+          {thread.pinned && thread.locked ? (
             <Badge>
-              <Pin aria-hidden="true" /> {t("forum.pinned")}
+              <Pin aria-hidden="true" /> {t("forum.fixed")}
             </Badge>
-          ) : null}
-          {thread.locked ? (
-            <Badge variant="warning">
-              <Lock aria-hidden="true" /> {t("forum.locked")}
-            </Badge>
-          ) : null}
+          ) : (
+            <>
+              {thread.pinned ? (
+                <Badge>
+                  <Pin aria-hidden="true" /> {t("forum.pinned")}
+                </Badge>
+              ) : null}
+              {thread.locked ? (
+                <Badge variant="warning">
+                  <Lock aria-hidden="true" /> {t("forum.locked")}
+                </Badge>
+              ) : null}
+            </>
+          )}
         </div>
         {renaming ? (
           <form
@@ -260,7 +268,9 @@ export function ThreadView({ data, courseSlug }: { data: ThreadData; courseSlug:
           </div>
         </section>
       ) : (
-        <Alert variant="info">{t("forum.thread.lockedNotice")}</Alert>
+        <Alert variant="info">
+          {t(thread.pinned ? "forum.thread.fixedNotice" : "forum.thread.lockedNotice")}
+        </Alert>
       )}
 
       <ConfirmDialog

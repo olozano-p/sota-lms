@@ -21,6 +21,11 @@ export function participants(authorIds: (string | null)[], actorId: string): str
   return out;
 }
 
+/** A locked thread takes posts from moderators only; a fixed thread is pinned and locked. */
+export function mayReply(thread: { lockedAt: Date | null }, moderator: boolean): boolean {
+  return thread.lockedAt === null || moderator;
+}
+
 export interface ThreadOrderKeys {
   pinnedAt: Date | null;
   lastActivityAt: Date;

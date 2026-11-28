@@ -1,5 +1,21 @@
 # Status
 
+## 2026-11-27 · Fixed forum threads and the support button
+
+- **Fixed thread**: «New thread» offers moderators (the course's teachers and admins; in the general forum,
+  teachers and admins) a «Pinned notice» box (ca «Fil fix», es «Hilo fijo») that opens the thread pinned and locked at once, a notice members
+  cannot answer. No migration: `forum_thread.pinned_at` and `locked_at` already existed. The server refuses
+  `fixed` from members (`createThreadCore`, 403) and members' replies to a locked thread (`mayReply`,
+  `forum.error.locked`); moderators may still post in it and unpin, reopen or delete it as before. The thread
+  shows one «Pinned notice» tag and, to members, a notice in place of the reply box.
+- Thread creation, moderation flags and replies moved into `mutations/forum-core.ts`, and the listing query
+  into `queries/forum-core.ts` (`threadPage`), so `tests/forum.test.ts` exercises them: the 403s, the refused
+  reply and the order (fixed first, latest pin on top, then latest post).
+- **Support button** (`components/shell/SupportBubble.tsx`, mounted by the `_authed` layout): when the theme
+  sets `supportEmail`, a small «Technical support» button sits bottom right of every signed-in page (icon only
+  below `sm`, clear of the safe-area insets) and opens a native popover with one line of help, the address and
+  a `mailto:` whose subject is «Technical support — {name}» and whose body ends with the page address.
+
 ## 2026-10-31 · OIDC back-channel logout (ADR-024)
 
 - **`POST /api/oidc/backchannel-logout`** (`oidc` mode; `404` otherwise): verifies the IdP's logout token

@@ -284,7 +284,7 @@ Every loader calls `requireSession()`; content loaders call `requireLessonAccess
 - **Authoring**: course → chapter → lesson → blocks; rich-text editor over Markdown (bold, italics, headings, lists, quotes, code, links, images, video); autosave on blur; publish toggles; drag-sort (dnd-kit).
 - **Uploads**: signed PUT (to the bucket, or streamed through the app with the local driver), server records `file` after HEAD. Limits and mime allowlist from config.
 - **Notifications** (SMTP, minimal, per-user opt-out): submission received → teacher; feedback returned → student; chapter released → cohort; forum reply → earlier authors in the thread; new course thread → its teachers. Batched daily except feedback.
-- **Forum**: threads ordered pinned-first then by latest reply; the opening post set apart, replies below; every post shows author, date, like/dislike; "cite" quotes a post and links back to it; moderators (course teachers, admins) pin, lock, rename, delete. Course forums are off until a teacher enables them; the general forum is a config switch.
+- **Forum**: threads ordered pinned-first then by latest reply; the opening post set apart, replies below; every post shows author, date, like/dislike; "cite" quotes a post and links back to it; moderators (course teachers, admins) pin, lock, rename, delete, and may open a thread as _fixed_ (pinned and locked from the start: a notice members cannot answer). Course forums are off until a teacher enables them; the general forum is a config switch.
 - **Accessibility**: captions from the video provider; text titles/descriptions on media; full keyboard nav.
 
 ---

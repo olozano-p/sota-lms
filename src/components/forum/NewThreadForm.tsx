@@ -6,19 +6,28 @@ import { createThread } from "~/server/mutations/forum";
 import { RichTextField } from "~/components/editor/RichTextField";
 import { Alert } from "~/components/ui/alert";
 import { Button } from "~/components/ui/button";
+import { Checkbox } from "~/components/ui/checkbox";
 import { Field } from "~/components/ui/field";
 import { Input } from "~/components/ui/input";
 import { ForumLink, forumPath } from "./links";
 import { forumError } from "./errors";
 import { useForumUpload } from "./upload";
 
-export function NewThreadForm({ courseSlug }: { courseSlug: string | null }) {
+export function NewThreadForm({
+  courseSlug,
+  moderator,
+}: {
+  courseSlug: string | null;
+  /** Moderators may open a fixed thread: pinned on top, no replies. */
+  moderator: boolean;
+}) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const create = useServerFn(createThread);
   const upload = useForumUpload(courseSlug);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
+  const [fixed, setFixed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,7 +37,9 @@ export function NewThreadForm({ courseSlug }: { courseSlug: string | null }) {
     if (!body.trim()) return setError(t("forum.reply.empty"));
     setBusy(true);
     try {
-      const { id } = await create({ data: { courseSlug, title: title.trim(), bodyMd: body } });
+      const { id } = await create({
+        data: { courseSlug, title: title.trim(), bodyMd: body, fixed: moderator && fixed },
+      });
       await navigate({ to: forumPath(courseSlug, { kind: "thread", threadId: id }) });
     } catch (e) {
       setError(forumError(t, e));
@@ -79,6 +90,14 @@ export function NewThreadForm({ courseSlug }: { courseSlug: string | null }) {
             />
           )}
         </Field>
+        {moderator ? (
+          <Checkbox
+            checked={fixed}
+            onChange={(e) => setFixed(e.target.checked)}
+            label={t("forum.thread.fixed")}
+            description={t("forum.thread.fixed.hint")}
+          />
+        ) : null}
         {error ? <Alert variant="destructive">{error}</Alert> : null}
         <div>
           <Button type="submit" loading={busy}>
